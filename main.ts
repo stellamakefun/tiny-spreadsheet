@@ -101,8 +101,8 @@ let o=ord(a,b);return op=='='?o==0:op=='<>'?o!=0:op=='<'?o<0:op=='>'?o>0:op=='<=
 let x=toN(a);if(x&&x.e)return x;let y=toN(b);if(y&&y.e)return y;
 if(op=='+'||op=='-'||op=='*')return fin(op=='+'?x+y:op=='-'?x-y:x*y);
 if(op=='/')return y==0?Z:fin(x/y);
-if(x==0&&y==0)return U;if(x==0&&y<0)return Z;
-let p=Math.pow(x,y);return Number.isNaN(p)?U:fin(p)}
+if(!x)return y?y<0?Z:0:U;
+let p=x**y;return p!=p?U:fin(p)}
 const fmt=v=>v&&v.e?v.e:typeof v=='string'?JSON.stringify(v):typeof v=='boolean'?v?'TRUE':'FALSE':''+v;
 return Q.map(q=>q[0]+'\t'+fmt(get(q[1],q[2]))+'\n').join('')}
 for(let id of fs.readdirSync(I).sort()){fs.mkdirSync(O+'/'+id,{recursive:true});
